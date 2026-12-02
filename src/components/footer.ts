@@ -9,7 +9,7 @@ const FOOTER_I18N = {
     intro: '牙科植體與再生醫材之引進、臨床教育與技術支援',
     productsTitle: '產品',
     productOsseofuse: 'OsseoFuse 一鑽植牙',
-    productEzechbone: 'Ezechbone 甦骨粒',
+    productEzechbone: 'Ezechbone<sup>®</sup> 甦骨粒',
     servicesTitle: '服務',
     serviceClinical: '臨床技術支持',
     serviceContact: '聯絡我們',
@@ -22,7 +22,7 @@ const FOOTER_I18N = {
     intro: 'Introduction of Dental Implants & Regenerative Materials, Clinical Education & Technical Support',
     productsTitle: 'PRODUCTS',
     productOsseofuse: 'OsseoFuse Dental Implant',
-    productEzechbone: 'Ezechbone Bone Graft',
+    productEzechbone: 'Ezechbone<sup>®</sup> Bone Graft',
     servicesTitle: 'SERVICES',
     serviceClinical: 'Clinical Support',
     serviceContact: 'Contact Us',
@@ -92,7 +92,7 @@ function updateFooterLang(lang: 'zh' | 'en'): void {
   if (linkOsseo) linkOsseo.textContent = t.productOsseofuse;
 
   const linkEzech = document.getElementById('footer-link-ezechbone');
-  if (linkEzech) linkEzech.textContent = t.productEzechbone;
+  if (linkEzech) linkEzech.innerHTML = t.productEzechbone;
 
   const servTitle = document.getElementById('footer-services-title');
   if (servTitle) servTitle.textContent = t.servicesTitle;

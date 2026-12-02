@@ -29,7 +29,7 @@ export function renderHeader(): string {
         <nav>
           <ul class="nav-links" id="nav-links">
             <li><a href="#/osseofuse" id="nav-link-osseofuse">OSSEOFUSE</a></li>
-            <li><a href="#/ezechbone" id="nav-link-ezechbone">EZECHBONE</a></li>
+            <li><a href="#/ezechbone" id="nav-link-ezechbone">EZECHBONE<sup>®</sup></a></li>
             <li><a href="#/clinical-support" id="nav-link-clinical">${t.clinical}</a></li>
             <li><a href="#/contact" id="nav-link-contact">${t.contact}</a></li>
             <li><a href="#/login" id="nav-link-login">${t.login}</a></li>
