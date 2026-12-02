@@ -195,7 +195,7 @@ const EZECHBONE_I18N = {
         limitations: [],
       },
       {
-        nameHtml: '自體骨(自己的骨頭)',
+        nameHtml: '自體骨<br />（自己的骨頭）',
         advantages: ['含成骨細胞利於血管化', '臨床排斥率低'],
         limitations: [
           '自體骨量有限',
@@ -205,7 +205,7 @@ const EZECHBONE_I18N = {
         ],
       },
       {
-        nameHtml: '異體骨(別人的骨頭)',
+        nameHtml: '異體骨<br />（別人的骨頭）',
         advantages: ['長骨速率接近自體骨'],
         limitations: [
           '可能有來源疑慮（合法性、品質差異）',
@@ -214,7 +214,7 @@ const EZECHBONE_I18N = {
         ],
       },
       {
-        nameHtml: '異種骨(動物骨頭，如牛骨等)',
+        nameHtml: '異種骨<br />（動物骨頭，如牛骨等）',
         advantages: ['品質穩定', '吸收慢，撐空間能力佳'],
         limitations: [
           '需留意骨整合後期吸收效率',
@@ -304,7 +304,7 @@ const EZECHBONE_I18N = {
         limitations: [],
       },
       {
-        nameHtml: 'Autograft (Autogenous Bone)',
+        nameHtml: 'Autograft<br />（Autogenous Bone）',
         advantages: ['Contains osteogenic cells favorable for vascularization', 'Low immunological rejection rate'],
         limitations: [
           'Limited harvestable bone volume',
@@ -314,7 +314,7 @@ const EZECHBONE_I18N = {
         ],
       },
       {
-        nameHtml: 'Allograft (Human Donor Bone)',
+        nameHtml: 'Allograft<br />（Human Donor Bone）',
         advantages: ['Bone remodeling rate comparable to autogenous bone'],
         limitations: [
           'Potential variability in donor source and batch consistency',
@@ -323,7 +323,7 @@ const EZECHBONE_I18N = {
         ],
       },
       {
-        nameHtml: 'Xenograft (Animal-Derived, e.g., Bovine)',
+        nameHtml: 'Xenograft<br />（Animal-Derived，e.g.，Bovine）',
         advantages: ['Consistent manufacturing supply', 'Slow resorption for long-term space maintenance'],
         limitations: [
           'Slower late-stage resorption during bone remodeling',
