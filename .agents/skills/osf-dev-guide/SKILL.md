@@ -297,6 +297,22 @@ src/
   - Mobile：< 768px（1 欄，按鈕全寬）
 - 字型最小值：body 0.82rem，label/badge 0.68rem
 
+### 🎬 影片自動播放與顯示規範（必遵守）
+
+- **全站影片自動靜音播放**：所有嵌入式影片（`<video>` 與 YouTube `<iframe>`）皆須設定自動靜音播放，確保進入視覺焦點時流暢呈現。
+  - 原生 `<video>`：必須加上 `autoplay muted loop playsinline`。
+  - YouTube `<iframe>`：必須帶入 `autoplay=1&mute=1&playsinline=1&enablejsapi=1&rel=0&controls=0&iv_load_policy=3`（若需循環播放可加上 `loop=1&playlist={VIDEO_ID}`），隱藏中央與底部原生控制列避免按鈕遮擋畫面，且不得加上阻礙提前緩衝的 `loading="lazy"`。
+- **接近區塊即預先觸發（Pre-trigger）**：
+  - 使用 `IntersectionObserver` 控管播放時，**不得等到區塊進入視窗後（如 `threshold: 0.4`）才開始載入或播放**。
+  - 必須設定正向的 `rootMargin`（例如 `rootMargin: '450px 0px 450px 0px'`、`threshold: 0.01`），在使用者滾動「接近」該 section 時即提前觸發載入與 `playVideo` 自動播放，滑出遠處後再 `pauseVideo`。
+- **禁止播放按鈕在正中間遮擋視線**：
+  - 透過提前預載並自動播放，讓影片在使用者滑到該區塊前即進入播放狀態，避免出現 YouTube 靜止封面與正中央大播放按鈕遮擋畫面。
+  - 嚴禁在影片上方疊加任何自訂的中央播放按鈕或遮罩層。
+- **多影片互斥播放與雙階段聲音解鎖（Single-Active & Unmute on Interaction）**：
+  - **互斥播放**：同頁面有多個影片時，僅允許「最接近視窗中心」且目前可見（非隱藏 Tab）的那 1 支影片播放與出聲，其餘影片一律 `pauseVideo`，避免音軌重疊。
+  - **雙階段聲音解鎖**：遵守瀏覽器 Autoplay 政策，用戶尚未點擊或按鍵互動前，先以靜音（`mute=1`）自動播放確保畫面流暢不卡頓；一旦偵測到首次互動（`pointerdown` / `keydown`），自動對當前焦點影片發送 `unMute` 與 `setVolume(100)` 開啟聲音。
+  - **可控靜音開關**：在影片容器角落（如右上角，不得遮擋正中央視線）提供極簡靜音切換按鈕，點擊可即時切換全頁影片聲音狀態，並支援手動靜音記憶。
+
 ---
 
 ## 7. 開發前確認清單

@@ -480,6 +480,7 @@
 }
 
 .osf-video-wrap {
+  position: relative;
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
@@ -3316,7 +3317,52 @@
 }
 
 .osf-spec-media-box.osf-spec-video-box {
+  position: relative;
   aspect-ratio: 16 / 9;
+}
+
+/* 右上角極簡靜音切換按鈕（不遮擋正中央視線） */
+.osf-yt-sound-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(7, 19, 34, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 220ms ease, transform 220ms ease, border-color 220ms ease;
+}
+
+.osf-yt-sound-btn:hover {
+  background: rgba(10, 94, 108, 0.9);
+  border-color: rgba(62, 207, 189, 0.6);
+  transform: translateY(-1px);
+}
+
+.osf-yt-sound-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .osf-yt-sound-btn {
+    top: 8px;
+    right: 8px;
+    padding: 5px 9px;
+    font-size: 11px;
+  }
 }
 
 .osf-spec-media-box iframe {

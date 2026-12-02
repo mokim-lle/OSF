@@ -6,6 +6,49 @@ import { noOrphan } from '../utils/text';
 import { currentGlobalLang } from '../components/header';
 
 /* ============================================================
+   雙語影片 ID 與嵌入網址設定
+   ============================================================ */
+const OSF_VIDEO_IDS: Record<'zh' | 'en', string> = {
+  zh: 'E8caT33-Udw',
+  en: 'GjMOuTBSzb4',
+};
+
+const OSF_TECH_ANALYSIS_VIDEO_IDS: Record<'zh' | 'en', string> = {
+  zh: '360_m8nL5sw',
+  en: 'Tlma_cGuuhQ',
+};
+
+function extractYouTubeId(urlOrId: string): string {
+  const match = urlOrId.match(/(?:embed\/|youtu\.be\/|[?&]v=)([A-Za-z0-9_-]{6,})/);
+  if (match?.[1]) return match[1];
+  return /^[A-Za-z0-9_-]{6,}$/.test(urlOrId) ? urlOrId : '';
+}
+
+function buildYouTubeEmbedUrl(urlOrId: string, autoplay: boolean): string {
+  if (!urlOrId || urlOrId.includes('VIDEO_ID')) {
+    return 'https://www.youtube.com/embed/VIDEO_ID';
+  }
+  const videoId = extractYouTubeId(urlOrId);
+  if (!videoId) return urlOrId;
+  const autoplayParam = autoplay ? 'autoplay=1&' : '';
+  return `https://www.youtube.com/embed/${videoId}?${autoplayParam}mute=1&playsinline=1&enablejsapi=1&rel=0&controls=0&iv_load_policy=3&loop=1&playlist=${videoId}`;
+}
+
+function getTechAnalysisVideoEmbedUrl(lang: 'zh' | 'en', autoplay: boolean = false): string {
+  const videoId = OSF_TECH_ANALYSIS_VIDEO_IDS[lang] || OSF_TECH_ANALYSIS_VIDEO_IDS.zh;
+  return buildYouTubeEmbedUrl(videoId, autoplay);
+}
+
+function getOsfVideoEmbedUrl(lang: 'zh' | 'en', autoplay: boolean): string {
+  const videoId = OSF_VIDEO_IDS[lang] || OSF_VIDEO_IDS.zh;
+  return buildYouTubeEmbedUrl(videoId, autoplay);
+}
+
+function getOsfVideoTitle(lang: 'zh' | 'en'): string {
+  return lang === 'en' ? 'OsseoFuse 1-Drill Implant Animation' : '一鑽植牙動畫影片';
+}
+
+/* ============================================================
    圖片網址設定 — 請在此填入各區塊圖片的正式網址 (URL)
    ============================================================ */
 export const OSSEOFUSE_IMAGES = {
@@ -26,10 +69,11 @@ export const OSSEOFUSE_IMAGES = {
   tech02Locking2: '/images/osseofuse/4. Step Locking-2.jpg',
   tech02Locking3: '/images/osseofuse/4. Step Locking-3.jpg',
   tech02JawModel: 'https://www.youtube.com/embed/VIDEO_ID',
-  tech02YoutubeUrl: 'https://www.youtube.com/embed/VIDEO_ID',
+  tech02YoutubeUrl: 'https://www.youtube.com/embed/3YmIjy5p9bE',
   tech03Penetration: 'https://www.youtube.com/embed/VIDEO_ID',
-  tech03YoutubeUrl: 'https://www.youtube.com/embed/VIDEO_ID',
-  tech04YoutubeUrl: 'https://www.youtube.com/embed/VIDEO_ID',
+  tech03YoutubeUrl: 'https://www.youtube.com/embed/BsdZp_3kJS4',
+  tech04YoutubeUrl: 'https://www.youtube.com/embed/360_m8nL5sw',
+  tech04YoutubeUrlEn: 'https://www.youtube.com/embed/Tlma_cGuuhQ',
   // 產品規格分區圖片與影片預留 (Specifications)
   specBrandSinus: '/images/osseofuse/SinusFuse.png',
   specBrandHexa: '/images/osseofuse/Hexa.jpg',
@@ -1083,12 +1127,15 @@ export function osseofusePage(): string {
         <h2 class="osf-video-title" id="osf-video-title">${t.videoTitle}</h2>
         <div class="osf-video-wrap">
           <iframe
-            src="https://www.youtube.com/embed/VIDEO_ID"
-            title="一鑽植牙動畫影片"
+            id="osf-video-iframe"
+            class="osf-auto-yt-iframe"
+            data-yt-src="${OSF_VIDEO_IDS[lang] || OSF_VIDEO_IDS.zh}"
+            src="${getOsfVideoEmbedUrl(lang, false)}"
+            title="${getOsfVideoTitle(lang)}"
             frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
-            loading="lazy"
           ></iframe>
         </div>
       </div>
@@ -1447,12 +1494,14 @@ export function osseofusePage(): string {
                 <div class="osf-tech-media-item">
                   <div class="osf-tech-video-box osf-video-wrap">
                     <iframe
-                      src="${OSSEOFUSE_IMAGES.tech02YoutubeUrl || 'https://www.youtube.com/embed/VIDEO_ID'}"
+                      class="osf-auto-yt-iframe"
+                      data-yt-src="${OSSEOFUSE_IMAGES.tech02YoutubeUrl || ''}"
+                      src="${buildYouTubeEmbedUrl(OSSEOFUSE_IMAGES.tech02YoutubeUrl || '', false)}"
                       title="即拔即植臨床動畫示範"
                       frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
                       allowfullscreen
-                      loading="lazy"
                     ></iframe>
                   </div>
                   <p class="osf-tech-img-caption" id="osf-tech-02-imm-caption">${noOrphan(t.tech02ImmediateCaption)}</p>
@@ -1479,12 +1528,14 @@ export function osseofusePage(): string {
                 <div class="osf-tech-media-item">
                   <div class="osf-tech-video-box osf-video-wrap">
                     <iframe
-                      src="${OSSEOFUSE_IMAGES.tech03YoutubeUrl || 'https://www.youtube.com/embed/VIDEO_ID'}"
+                      class="osf-auto-yt-iframe"
+                      data-yt-src="${OSSEOFUSE_IMAGES.tech03YoutubeUrl || ''}"
+                      src="${buildYouTubeEmbedUrl(OSSEOFUSE_IMAGES.tech03YoutubeUrl || '', false)}"
                       title="Hexa與Sinus植體功能實測影片"
                       frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
                       allowfullscreen
-                      loading="lazy"
                     ></iframe>
                   </div>
                   <p class="osf-tech-img-caption" id="osf-tech-03-vid-caption">${noOrphan(t.tech03VideoCaption)}</p>
@@ -1528,12 +1579,15 @@ export function osseofusePage(): string {
           </p>
           <div class="osf-tech-analysis-video-box">
             <iframe
-              src="${OSSEOFUSE_IMAGES.tech04YoutubeUrl || 'https://www.youtube.com/embed/VIDEO_ID'}"
-              title="一鑽牙窩動畫影片"
+              id="osf-tech-analysis-video-iframe"
+              class="osf-auto-yt-iframe"
+              data-yt-src="${OSF_TECH_ANALYSIS_VIDEO_IDS[lang] || OSF_TECH_ANALYSIS_VIDEO_IDS.zh}"
+              src="${getTechAnalysisVideoEmbedUrl(lang, false)}"
+              title="${lang === 'en' ? '1-Drill Osteotomy Animation Video' : '一鑽牙窩動畫影片'}"
               frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen
-              loading="lazy"
             ></iframe>
           </div>
         </div>
@@ -1672,12 +1726,15 @@ export function osseofusePage(): string {
           <div class="osf-spec-series-media">
             <div class="osf-spec-media-box osf-spec-video-box">
               <iframe
-                src="${OSSEOFUSE_IMAGES.specSinusYoutubeUrl || 'https://www.youtube.com/embed/VIDEO_ID'}"
+                id="osf-spec-s1-video-iframe"
+                class="osf-auto-yt-iframe"
+                data-yt-src="${OSSEOFUSE_IMAGES.specSinusYoutubeUrl || ''}"
+                src="${buildYouTubeEmbedUrl(OSSEOFUSE_IMAGES.specSinusYoutubeUrl || '', false)}"
                 title="SinusFuse 碗型頂端與側切溝槽示意影片"
                 frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
                 allowfullscreen
-                loading="lazy"
               ></iframe>
             </div>
             <p class="osf-spec-media-caption" id="osf-spec-s1-caption">${noOrphan(t.specS1MediaCaption)}</p>
@@ -2841,6 +2898,166 @@ export function initOsseofusePage(): void {
     docHeroObserver.observe(doctorHeroSection);
   }
 
+  // 全頁 YouTube 影片統一管理：接近區塊預先播放 + 多影片互斥（僅焦點影片播放）+ 互動後自動解鎖聲音
+  const videoIframe = document.getElementById('osf-video-iframe') as HTMLIFrameElement | null;
+  let videoLang: 'zh' | 'en' = currentGlobalLang || 'zh';
+  const autoYtIframes = Array.from(document.querySelectorAll<HTMLIFrameElement>('.osf-auto-yt-iframe'));
+  const nearViewportIframes = new Set<HTMLIFrameElement>();
+  let activeYtIframe: HTMLIFrameElement | null = null;
+  let hasUserInteracted = false;
+  let isUserMuted = false;
+  try {
+    isUserMuted = sessionStorage.getItem('osf_yt_muted') === '1';
+  } catch {
+    // 忽略儲存空間存取限制
+  }
+
+  const sendYtCommand = (iframe: HTMLIFrameElement, func: string, args: unknown[] = []) => {
+    iframe.contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func, args }),
+      'https://www.youtube.com'
+    );
+  };
+
+  const syncSoundToIframe = (iframe: HTMLIFrameElement | null) => {
+    if (!iframe || iframe.dataset.ytAutoplayed !== '1') return;
+    if (hasUserInteracted && !isUserMuted) {
+      sendYtCommand(iframe, 'unMute');
+      sendYtCommand(iframe, 'setVolume', [100]);
+    } else {
+      sendYtCommand(iframe, 'mute');
+    }
+  };
+
+  const soundButtons: HTMLButtonElement[] = [];
+  const updateSoundButtonsUI = () => {
+    const isSoundOn = hasUserInteracted && !isUserMuted;
+    const isEn = videoLang === 'en';
+    const label = isSoundOn ? (isEn ? 'Sound On' : '有聲') : (isEn ? 'Muted' : '靜音');
+    const iconSvg = isSoundOn
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+    soundButtons.forEach(btn => {
+      btn.innerHTML = `${iconSvg}<span>${label}</span>`;
+      btn.setAttribute('aria-pressed', isSoundOn ? 'true' : 'false');
+    });
+  };
+
+  const evaluateActiveVideo = () => {
+    const viewportCenter = window.innerHeight / 2;
+    let bestIframe: HTMLIFrameElement | null = null;
+    let bestDistance = Infinity;
+
+    nearViewportIframes.forEach(iframe => {
+      const rawSrc = iframe.dataset.ytSrc || '';
+      if (!rawSrc || rawSrc.includes('VIDEO_ID')) return;
+      if (iframe.offsetParent === null) return; // 跳過隱藏 Tab 內的影片
+      const rect = iframe.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const dist = Math.abs(center - viewportCenter);
+      if (dist < bestDistance) {
+        bestDistance = dist;
+        bestIframe = iframe;
+      }
+    });
+
+    // 暫停所有非焦點影片，確保同一時間僅有 1 支影片播放與出聲
+    autoYtIframes.forEach(iframe => {
+      if (iframe !== bestIframe && iframe.dataset.ytAutoplayed === '1') {
+        sendYtCommand(iframe, 'pauseVideo');
+        sendYtCommand(iframe, 'mute');
+      }
+    });
+
+    activeYtIframe = bestIframe;
+    if (bestIframe) {
+      const target = bestIframe as HTMLIFrameElement;
+      const rawSrc = target.dataset.ytSrc || '';
+      if (target.dataset.ytAutoplayed !== '1') {
+        target.dataset.ytAutoplayed = '1';
+        target.src = buildYouTubeEmbedUrl(rawSrc, true);
+      } else {
+        sendYtCommand(target, 'playVideo');
+        syncSoundToIframe(target);
+      }
+    }
+  };
+
+  if (autoYtIframes.length > 0 && 'IntersectionObserver' in window) {
+    autoYtIframes.forEach(iframe => {
+      const rawSrc = iframe.dataset.ytSrc || '';
+      if (rawSrc && !rawSrc.includes('VIDEO_ID') && iframe.parentElement) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'osf-yt-sound-btn';
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          hasUserInteracted = true;
+          isUserMuted = !isUserMuted;
+          try {
+            sessionStorage.setItem('osf_yt_muted', isUserMuted ? '1' : '0');
+          } catch {
+            // 忽略儲存空間存取限制
+          }
+          updateSoundButtonsUI();
+          syncSoundToIframe(activeYtIframe);
+        });
+        iframe.parentElement.appendChild(btn);
+        soundButtons.push(btn);
+      }
+
+      // iframe 載入完成後，若該影片為當前焦點且已互動解鎖，立即同步聲音
+      iframe.addEventListener('load', () => {
+        if (iframe === activeYtIframe) {
+          syncSoundToIframe(iframe);
+        }
+      });
+    });
+    updateSoundButtonsUI();
+
+    const unlockSoundOnFirstInteraction = () => {
+      if (hasUserInteracted) return;
+      hasUserInteracted = true;
+      updateSoundButtonsUI();
+      syncSoundToIframe(activeYtIframe);
+    };
+    window.addEventListener('pointerdown', unlockSoundOnFirstInteraction, { once: true, capture: true });
+    window.addEventListener('keydown', unlockSoundOnFirstInteraction, { once: true, capture: true });
+
+    const autoYtObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          const iframe = entry.target as HTMLIFrameElement;
+          if (entry.isIntersecting) {
+            nearViewportIframes.add(iframe);
+          } else {
+            nearViewportIframes.delete(iframe);
+          }
+        });
+        evaluateActiveVideo();
+      },
+      { rootMargin: '450px 0px 450px 0px', threshold: 0.01 }
+    );
+    autoYtIframes.forEach(iframe => autoYtObserver.observe(iframe));
+
+    let scrollRafId = 0;
+    window.addEventListener('scroll', () => {
+      if (scrollRafId) return;
+      scrollRafId = requestAnimationFrame(() => {
+        scrollRafId = 0;
+        if (nearViewportIframes.size > 1) {
+          evaluateActiveVideo();
+        }
+      });
+    }, { passive: true });
+
+    document.querySelectorAll('.osf-tab-btn, .osf-mobile-tab-item').forEach(tabEl => {
+      tabEl.addEventListener('click', () => {
+        requestAnimationFrame(() => evaluateActiveVideo());
+      });
+    });
+  }
+
   // Sticky tab nav — 滾動時更新 active tab
   const observer = new IntersectionObserver(
     (entries) => {
@@ -2893,6 +3110,19 @@ export function initOsseofusePage(): void {
     setText('osf-card3-title', t.card3Title);
     setText('osf-card3-desc', t.card3Desc);
     setText('osf-video-title', t.videoTitle);
+    // 同步切換 #osf-video 雙語 YouTube 影片
+    if (videoLang !== lang) {
+      videoLang = lang;
+      if (videoIframe) {
+        const nextMainId = OSF_VIDEO_IDS[lang] || OSF_VIDEO_IDS.zh;
+        const isMainActive = videoIframe === activeYtIframe;
+        videoIframe.dataset.ytSrc = nextMainId;
+        videoIframe.title = getOsfVideoTitle(lang);
+        videoIframe.src = getOsfVideoEmbedUrl(lang, isMainActive);
+        videoIframe.dataset.ytAutoplayed = isMainActive ? '1' : '';
+      }
+      updateSoundButtonsUI();
+    }
     setHtml('osf-system-title', `${t.systemTitle} <span class="highlight">${t.systemTitleHighlight}</span>`);
     setHtml('osf-system-desc1', noOrphan(t.systemDesc1));
     setHtml('osf-system-desc2', noOrphan(t.systemDesc2));
@@ -2982,6 +3212,17 @@ export function initOsseofusePage(): void {
     setHtml('osf-tech-04-vid-title', noOrphan(t.tech04VideoTitle));
     setHtml('osf-tech-04-vid-caption', t.tech04VideoCaption);
     setText('osf-tech-04-vid-badge', t.tech04VideoBadge);
+    const techAnalysisIframe = document.getElementById('osf-tech-analysis-video-iframe') as HTMLIFrameElement | null;
+    if (techAnalysisIframe) {
+      const nextVideoId = OSF_TECH_ANALYSIS_VIDEO_IDS[lang] || OSF_TECH_ANALYSIS_VIDEO_IDS.zh;
+      const shouldAutoplay = techAnalysisIframe.dataset.ytAutoplayed === '1';
+      techAnalysisIframe.dataset.ytSrc = nextVideoId;
+      const nextSrc = getTechAnalysisVideoEmbedUrl(lang, shouldAutoplay);
+      if (techAnalysisIframe.getAttribute('src') !== nextSrc) {
+        techAnalysisIframe.src = nextSrc;
+      }
+      techAnalysisIframe.title = lang === 'en' ? '1-Drill Osteotomy Animation Video' : '一鑽牙窩動畫影片';
+    }
     // Tech CTA & License Notice
     setHtml('osf-tech-cta-title', noOrphan(t.techCtaTitle));
     setHtml('osf-tech-cta-desc', noOrphan(t.techCtaDesc));
