@@ -430,7 +430,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .header-logo img,
 .header-logo .logo-img {
-  height: 34px;
+  height: 39px;
   width: auto;
   aspect-ratio: 204 / 80;     /* 保持原始比例 204:80 絕不變形 */
   flex-shrink: 0;             /* 防止 Flex 佈局強行擠壓 */
@@ -866,6 +866,11 @@ body:has(.ezb-page) .site-footer .footer-legal-dot,
 
   .header-inner {
     padding: 0 24px;
+  }
+
+  .header-logo img,
+  .header-logo .logo-img {
+    height: 36px;
   }
 
   nav {
