@@ -807,6 +807,7 @@ body:has(.ezb-page),
 .ezb-compare-col {
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 .ezb-compare-adv {
@@ -907,6 +908,10 @@ body:has(.ezb-page),
     grid-template-columns: 1fr 1fr;
     gap: 32px;
     padding: 28px 32px;
+  }
+
+  .ezb-compare-col {
+    justify-content: flex-start;
   }
 
   .ezb-compare-adv {
