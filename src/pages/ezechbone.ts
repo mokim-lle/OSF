@@ -332,7 +332,7 @@ const EZECHBONE_I18N = {
         ],
       },
     ] as CompareRow[],
-    sloganA: 'Integrating',
+    sloganA: 'Integrating ',
     sloganB: 'Hemostatic Support & Mild Inflammatory Modulation',
     sloganC: 'to Advance Osteoconductive Bone Regeneration',
     memberTitle: 'Join Free Membership to<br />Access Complete Clinical Resources',
