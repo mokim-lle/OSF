@@ -306,7 +306,7 @@ export const OSSEOFUSE_I18N = {
     specS1P2Line1: '<strong>漸進式螺紋幾何設計：</strong>螺紋從寬深延伸至窄淺，能廣泛適應不同的骨密度條件，支持植體獲得優異的初期穩定性。',
     specS1P2Line2: '<strong>鋒利側切螺紋：</strong>俐落的切入角度，切實提升置入時的初期穩定性。',
     specS1P2Line3: '<strong>自體骨收集功能：</strong>在置入過程中順勢收集剩餘的骨組織，進一步加強初期穩定性與骨結合。',
-    specS1MediaCaption: '碗型頂端與側切溝槽',
+    specS1MediaCaption: '植牙同時增高鼻竇',
     // SERIES 02: HexaPLUS (骨架預留，待提供清晰截圖核對內文)
     specS2Tag: 'SERIES 02',
     specS2TitlePrefix: '美國原廠 OsseoFuse ',
@@ -624,7 +624,7 @@ export const OSSEOFUSE_I18N = {
     specS1P2Line1: '<strong>Progressive Thread Depth Design:</strong> Thread depth transitions from shallow to deep to adapt to varying bone densities and deliver exceptional primary lock.',
     specS1P2Line2: '<strong>Sharp Lateral Cutting Edges:</strong> Optimized cutting angle effectively boosts primary stability during insertion.',
     specS1P2Line3: '<strong>Autogenous Bone Harvesting:</strong> Smoothly collects and guides autogenous bone debris during placement to reinforce osseointegration.',
-    specS1MediaCaption: 'Concave Apex and Lateral Cutting Flutes',
+    specS1MediaCaption: 'Simultaneous Sinus Augmentation',
     // SERIES 02: HexaPLUS
     specS2Tag: 'SERIES 02',
     specS2TitlePrefix: 'USA Original OsseoFuse ',
