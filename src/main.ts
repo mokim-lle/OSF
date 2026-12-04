@@ -23,7 +23,7 @@ import { styleGuidePage } from './pages/style-guide';
 
 // 註冊路由
 registerRoute('/',                      '首頁',         homePage);
-registerRoute('/ezechbone',             'Ezechbone',    ezechbonePage);
+registerRoute('/ezechbone',             'Ezechbone®',   ezechbonePage);
 registerRoute('/osseofuse',             'OsseoFuse',    osseofusePage);
 registerRoute('/osseofuse/certificates','專利認證',      certificatesPage);
 registerRoute('/clinical-support',      '臨床技術支持',  clinicalSupportPage);

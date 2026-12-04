@@ -566,7 +566,7 @@ export function initRegisterPage(): void {
           submitBtn.textContent = currentLang === 'zh' ? '處理中...' : 'Processing...';
         }
 
-        const result = await registerStep1WithEmail(emailVal, passVal);
+        const result = await registerStep1WithEmail(emailVal, passVal, currentLang);
 
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -603,7 +603,7 @@ export function initRegisterPage(): void {
       resendBtn?.addEventListener('click', async () => {
         if (countdownSeconds <= 0) {
           startCountdown();
-          await resendVerificationOtp(registeredEmail);
+          await resendVerificationOtp(registeredEmail, currentLang);
         }
       });
 

@@ -18,6 +18,11 @@ const OSF_TECH_ANALYSIS_VIDEO_IDS: Record<'zh' | 'en', string> = {
   en: 'Tlma_cGuuhQ',
 };
 
+const OSF_SPEC_VIDEO_IDS: Record<'zh' | 'en', string> = {
+  zh: '360_m8nL5sw',
+  en: 'Tlma_cGuuhQ',
+};
+
 function extractYouTubeId(urlOrId: string): string {
   const match = urlOrId.match(/(?:embed\/|youtu\.be\/|[?&]v=)([A-Za-z0-9_-]{6,})/);
   if (match?.[1]) return match[1];
@@ -36,6 +41,11 @@ function buildYouTubeEmbedUrl(urlOrId: string, autoplay: boolean): string {
 
 function getTechAnalysisVideoEmbedUrl(lang: 'zh' | 'en', autoplay: boolean = false): string {
   const videoId = OSF_TECH_ANALYSIS_VIDEO_IDS[lang] || OSF_TECH_ANALYSIS_VIDEO_IDS.zh;
+  return buildYouTubeEmbedUrl(videoId, autoplay);
+}
+
+function getSpecVideoEmbedUrl(lang: 'zh' | 'en', autoplay: boolean = false): string {
+  const videoId = OSF_SPEC_VIDEO_IDS[lang] || OSF_SPEC_VIDEO_IDS.zh;
   return buildYouTubeEmbedUrl(videoId, autoplay);
 }
 
@@ -71,7 +81,7 @@ export const OSSEOFUSE_IMAGES = {
   tech02JawModel: 'https://www.youtube.com/embed/VIDEO_ID',
   tech02YoutubeUrl: 'https://www.youtube.com/embed/3YmIjy5p9bE',
   tech03Penetration: 'https://www.youtube.com/embed/VIDEO_ID',
-  tech03YoutubeUrl: 'https://www.youtube.com/embed/BsdZp_3kJS4',
+  tech03YoutubeUrl: 'https://www.youtube.com/embed/SrhfxwA6Lj8',
   tech04YoutubeUrl: 'https://www.youtube.com/embed/360_m8nL5sw',
   tech04YoutubeUrlEn: 'https://www.youtube.com/embed/Tlma_cGuuhQ',
   // 產品規格分區圖片與影片預留 (Specifications)
@@ -79,7 +89,8 @@ export const OSSEOFUSE_IMAGES = {
   specBrandHexa: '/images/osseofuse/Hexa.jpg',
   specBrandOnebody: '/images/osseofuse/OneBody.jpg',
   specSinusImplant: '/images/osseofuse/spec-sinusfuse-implant.png',
-  specSinusYoutubeUrl: 'https://www.youtube.com/embed/VIDEO_ID',
+  specSinusYoutubeUrl: 'https://www.youtube.com/embed/360_m8nL5sw',
+  specSinusYoutubeUrlEn: 'https://www.youtube.com/embed/Tlma_cGuuhQ',
   specHexaImplant: '/images/osseofuse/spec-hexaplus-implant.png',
   specOnebodyImplant: '/images/osseofuse/spec-onebody-implant.png',
   // 專利認證分區證書圖片預留 (Patents & Certificates)
@@ -1728,9 +1739,9 @@ export function osseofusePage(): string {
               <iframe
                 id="osf-spec-s1-video-iframe"
                 class="osf-auto-yt-iframe"
-                data-yt-src="${OSSEOFUSE_IMAGES.specSinusYoutubeUrl || ''}"
-                src="${buildYouTubeEmbedUrl(OSSEOFUSE_IMAGES.specSinusYoutubeUrl || '', false)}"
-                title="SinusFuse 碗型頂端與側切溝槽示意影片"
+                data-yt-src="${OSF_SPEC_VIDEO_IDS[lang] || OSF_SPEC_VIDEO_IDS.zh}"
+                src="${getSpecVideoEmbedUrl(lang, false)}"
+                title="${lang === 'en' ? 'SinusFuse Bowl Tip and Lateral Flutes Demonstration Video' : 'SinusFuse 碗型頂端與側切溝槽示意影片'}"
                 frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
@@ -3254,6 +3265,17 @@ export function initOsseofusePage(): void {
     setHtml('osf-spec-s1-p2-l2', noOrphan(t.specS1P2Line2));
     setHtml('osf-spec-s1-p2-l3', noOrphan(t.specS1P2Line3));
     setHtml('osf-spec-s1-caption', noOrphan(t.specS1MediaCaption));
+    const specS1Iframe = document.getElementById('osf-spec-s1-video-iframe') as HTMLIFrameElement | null;
+    if (specS1Iframe) {
+      const nextVideoId = OSF_SPEC_VIDEO_IDS[lang] || OSF_SPEC_VIDEO_IDS.zh;
+      const shouldAutoplay = specS1Iframe.dataset.ytAutoplayed === '1';
+      specS1Iframe.dataset.ytSrc = nextVideoId;
+      const nextSrc = getSpecVideoEmbedUrl(lang, shouldAutoplay);
+      if (specS1Iframe.getAttribute('src') !== nextSrc) {
+        specS1Iframe.src = nextSrc;
+      }
+      specS1Iframe.title = lang === 'en' ? 'SinusFuse Bowl Tip and Lateral Flutes Demonstration Video' : 'SinusFuse 碗型頂端與側切溝槽示意影片';
+    }
     // SERIES 02
     setText('osf-spec-s2-tag', t.specS2Tag);
     setHtml(
