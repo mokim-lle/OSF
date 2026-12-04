@@ -567,7 +567,7 @@ export const OSSEOFUSE_I18N = {
     // 02
     tech02Title: 'Confidently Handle Complex Cases & Immediate Implantation',
     tech02Lead: 'Traditional systems often struggle with immediate placement in bone-deficient or challenging osteotomy sites due to insufficient primary stability. <span class="osf-m-break">The OsseoFuse patented design provides robust clinical support.</span>',
-    tech02Sub1Title: 'Step-Inner-Locking Technology',
+    tech02Sub1Title: 'Step-Inner-Locking',
     tech02Sub1Desc: 'The stepped drill prepares a distinctly tiered osteotomy. By engaging just 2 to 3 locking points, the implant threads effortlessly achieve superior primary stability exceeding 30 Ncm while preserving surrounding bone tissue.',
     tech02LockingNote1: '1. Engaging 2–3 locking points achieves over 30 Ncm primary stability.',
     tech02LockingNote2: '2. High stability without bone compression minimizes bone trauma.',
@@ -633,7 +633,7 @@ export const OSSEOFUSE_I18N = {
     specS2P1Line1: '<strong>Internal Hex Anti-Rotation Connection:</strong> Ensures secure abutment engagement and long-term prosthetic stability.',
     specS2P1Line2: '<strong>Single Restorative Platform:</strong> All implant diameters share one prosthetic platform, simplifying component inventory.',
     specS2P1Line3: '<strong>Tapered Implant Geometry:</strong> Delivers high bone engagement across diverse bone conditions and immediate extraction sites.',
-    specS2P1Line4: '<strong>Step-Inner-Locking Technology:</strong> Paired with the patented stepped drill, engaging 2–3 locking points achieves over 30 Ncm primary stability.',
+    specS2P1Line4: '<strong>Step-Inner-Locking:</strong> Paired with the patented stepped drill, engaging 2–3 locking points achieves over 30 Ncm primary stability.',
     specS2P2Title: 'Exclusive Lateral Flutes Enhancing Primary Stability',
     specS2P2Line1: '<strong>Extended Cutting Flutes:</strong> Expands bone-to-implant contact surface while evenly distributing insertion torque.',
     specS2P2Line2: '<strong>Bone Harvesting & Debris Evacuation:</strong> Channels autogenous bone chips to bridge local voids and jumping distances.',
@@ -651,7 +651,7 @@ export const OSSEOFUSE_I18N = {
     specS3P3Title: 'Inheriting Patented Thread & Step-Inner-Locking Advantages',
     specS3P3Line1: '<strong>Progressive Thread Geometry:</strong> Provides strong primary fixation suitable for immediate loading protocols.',
     specS3P3Line2: '<strong>Lateral Evacuation Flutes:</strong> Ensures low-resistance insertion while preserving surrounding bone vitality.',
-    specS3P3Line3: '<strong>Step-Inner-Locking Technology:</strong> Fully compatible with the 1-Drill surgical kit for an intuitive workflow.',
+    specS3P3Line3: '<strong>Step-Inner-Locking:</strong> Fully compatible with the 1-Drill surgical kit for an intuitive workflow.',
     specCtaBtnOutline: 'View Patents & Certificates',
 
     /* --- TAB 4: Patents & Certificates (EN) --- */
