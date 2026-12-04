@@ -21,7 +21,7 @@ const HOME_I18N = {
     feat3Desc: '追蹤全球臨床趨勢，持續引進兼具多元性與最新技術之醫療產品',
     prodTag: '02 - 完整產品系列 PRODUCTS',
     prodTitle: '植體系統與骨修復材料',
-    prodDesc: '涵蓋 OsseoFuse 與 Ezechbone 骨修復材料，滿足各階段不同臨床條件與臨床需求',
+    prodDesc: '涵蓋 OsseoFuse 與 Ezechbone<sup>®</sup> 骨修復材料，滿足各階段不同臨床條件與臨床需求',
     osfTypeLabel: '美國原廠 OsseoFuse',
     osfTitle: '一鑽植牙',
     osfDesc: '模組化植體平台，涵蓋窄徑至標準徑規格，對應多樣骨質條件與即拔即種需求',
@@ -48,7 +48,7 @@ const HOME_I18N = {
     clinTitle: '臨床現場與學術交流',
     memTag: '04 - 會員專區 MEMBERSHIP',
     memTitle: '加入會員，<br/>取得完整臨床資源',
-    memDesc: '註冊後即可下載臨床應用指南與學術文獻，掌握產品資訊與會員之獨家限時優惠。',
+    memDesc: '註冊後即可下載臨床應用指南與學術文獻',
     memBtnPrimary: '立即加入會員',
     memBtnOutline: '已是會員，登入 →',
   },
@@ -67,7 +67,7 @@ const HOME_I18N = {
     feat3Desc: 'Tracking international clinical developments to continuously introduce diverse, advanced medical devices.',
     prodTag: '02 - PRODUCTS',
     prodTitle: 'Implant Systems & Bone Grafting Materials',
-    prodDesc: 'Featuring OsseoFuse implant systems and Ezechbone bone grafting materials to address diverse clinical indications across treatment stages.',
+    prodDesc: 'Featuring OsseoFuse implant systems and Ezechbone<sup>®</sup> bone grafting materials to address diverse clinical indications across treatment stages.',
     osfTypeLabel: 'USA Original OsseoFuse',
     osfTitle: '1-Drill Implant System',
     osfDesc: 'Modular implant platform spanning narrow to wide diameters, designed to accommodate varied bone conditions and immediate placement protocols.',
@@ -130,7 +130,7 @@ export function homePage(): string {
               ${t.heroSubtitle}
             </p>
             <div class="hero-actions">
-              <a href="#/ezechbone" class="btn btn-outline">EZECHBONE</a>
+              <a href="#/ezechbone" class="btn btn-outline">EZECHBONE<sup>®</sup></a>
               <a href="#/osseofuse" class="btn btn-outline">OSSEOFUSE</a>
             </div>
           </div>
@@ -271,7 +271,7 @@ export function homePage(): string {
         <div class="product-card">
           <div class="product-card-top">
             <span class="product-type-label" id="home-ezb-type">${t.ezbTypeLabel}</span>
-            <a href="#/ezechbone" class="product-link-btn" aria-label="前往 Ezechbone 甦骨粒頁面">
+            <a href="#/ezechbone" class="product-link-btn" aria-label="前往 Ezechbone® 甦骨粒頁面">
               <span class="read-more-text">read more</span>
               <svg class="external-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1875c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -290,7 +290,7 @@ export function homePage(): string {
           <div class="product-media-zone">
             <!-- 甦骨粒產品圖 (Desktop 預設顯示，Hover 隱藏；Pad/Mobile 常駐) -->
             <div class="product-centered-image-box" id="product-box-right">
-              <img src="/images/product-box.jpg" alt="Ezechbone 甦骨粒" onerror="this.src='/images/product-ezechbone.jpg'" loading="lazy" class="product-img-layer" />
+              <img src="/images/product-box.jpg" alt="Ezechbone® 甦骨粒" onerror="this.src='/images/product-ezechbone.jpg'" loading="lazy" class="product-img-layer" />
             </div>
 
             <!-- 規格矩陣 (Desktop 預設隱藏，Hover 顯示) -->
@@ -564,7 +564,7 @@ function updateHomeLang(lang: 'zh' | 'en'): void {
 
   setText('home-prod-tag', t.prodTag);
   setText('home-prod-title', t.prodTitle);
-  setText('home-prod-desc', t.prodDesc);
+  setHtml('home-prod-desc', t.prodDesc);
 
   setText('home-osf-type', t.osfTypeLabel);
   setText('home-osf-title', t.osfTitle);

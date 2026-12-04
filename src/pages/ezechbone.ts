@@ -410,7 +410,7 @@ export function ezechbonePage(): string {
       <div class="ezb-container ezb-hero-inner">
         <!-- 平板 / 手機版麵包屑（依設計稿置於 Banner 左上方） -->
         <div class="ezb-hero-crumb">
-          <a href="#/">HOME</a><span class="ezb-hero-crumb-sep">/</span><span>EZECHBONE</span>
+          <a href="#/">HOME</a><span class="ezb-hero-crumb-sep">/</span><span>EZECHBONE<sup>®</sup></span>
         </div>
         <h1 class="ezb-hero-title">
           <span class="ezb-hero-title-en">Ezechbone<sup>®</sup><span class="ezb-hero-space"> </span><span class="ezb-hero-br-mobile"><br /></span>CBS-400</span><br />
@@ -425,7 +425,7 @@ export function ezechbonePage(): string {
          ============================================================ -->
     <section class="ezb-intro" id="ezb-intro">
       <div class="ezb-container">
-        <p class="ezb-eyebrow">OVERVIEW<span class="ezb-eyebrow-sep">|</span>Ezechbone</p>
+        <p class="ezb-eyebrow">OVERVIEW<span class="ezb-eyebrow-sep">|</span>Ezechbone<sup>®</sup></p>
         <h2 class="ezb-intro-title">
           <span id="ezb-intro-title-top">${t.introTitleTop}</span><br />
           <span class="ezb-intro-title-en">Ezechbone<sup>®</sup> Granule CBS-400</span>

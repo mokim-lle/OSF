@@ -307,7 +307,7 @@ const EZECHBONE_LITERATURE: LiteratureItem[] = [
     },
     category: {
       zh: '甦骨粒',
-      en: 'Ezechbone',
+      en: 'Ezechbone<sup>®</sup>',
     },
     format: 'PDF',
     title: {
@@ -329,7 +329,7 @@ const EZECHBONE_LITERATURE: LiteratureItem[] = [
     },
     category: {
       zh: '甦骨粒',
-      en: 'Ezechbone',
+      en: 'Ezechbone<sup>®</sup>',
     },
     format: 'PDF',
     title: {
@@ -350,7 +350,7 @@ const EZECHBONE_LITERATURE: LiteratureItem[] = [
     },
     category: {
       zh: '甦骨粒',
-      en: 'Ezechbone',
+      en: 'Ezechbone<sup>®</sup>',
     },
     format: 'PDF',
     title: {
@@ -371,7 +371,7 @@ const EZECHBONE_LITERATURE: LiteratureItem[] = [
     },
     category: {
       zh: '甦骨粒',
-      en: 'Ezechbone',
+      en: 'Ezechbone<sup>®</sup>',
     },
     format: 'PDF',
     title: {
@@ -392,7 +392,7 @@ const EZECHBONE_LITERATURE: LiteratureItem[] = [
     },
     category: {
       zh: '甦骨粒',
-      en: 'Ezechbone',
+      en: 'Ezechbone<sup>®</sup>',
     },
     format: 'PDF',
     title: {
@@ -413,7 +413,7 @@ const EZECHBONE_LITERATURE: LiteratureItem[] = [
     },
     category: {
       zh: '甦骨粒',
-      en: 'Ezechbone',
+      en: 'Ezechbone<sup>®</sup>',
     },
     format: 'PDF',
     title: {
@@ -628,7 +628,7 @@ export function clinicalSupportPage(): string {
   const titleText = currentLang === 'zh' ? '臨床技術支持' : 'Clinical Technical Support';
   const subtitleText = currentLang === 'zh' ? '提供醫師完善的學術文獻與操作文件' : 'Providing clinicians with comprehensive academic literature and operating guides';
   const tabOsseofuseText = currentLang === 'zh' ? '一鑽植牙' : 'OsseoFuse 1-Drill';
-  const tabEzechboneText = currentLang === 'zh' ? '甦骨粒' : 'Ezechbone';
+  const tabEzechboneText = currentLang === 'zh' ? '甦骨粒' : 'Ezechbone<sup>®</sup>';
 
   return `
     <div class="clinical-page">
@@ -800,7 +800,7 @@ export function initClinicalSupportPage(): void {
     if (titleEl) titleEl.textContent = currentLang === 'zh' ? '臨床技術支持' : 'Clinical Technical Support';
     if (subtitleEl) subtitleEl.textContent = currentLang === 'zh' ? '提供醫師完善的學術文獻與操作文件' : 'Providing clinicians with comprehensive academic literature and operating guides';
     if (tabOsseofuse) tabOsseofuse.textContent = currentLang === 'zh' ? '一鑽植牙' : 'OsseoFuse 1-Drill';
-    if (tabEzechbone) tabEzechbone.textContent = currentLang === 'zh' ? '甦骨粒' : 'Ezechbone';
+    if (tabEzechbone) tabEzechbone.innerHTML = currentLang === 'zh' ? '甦骨粒' : 'Ezechbone<sup>®</sup>';
 
     const promptConfig = LOCK_PROMPT_I18N[currentAccessState];
     if (loginText) {
