@@ -94,7 +94,7 @@ const HOME_I18N = {
     clinTitle: 'Clinical Practice & Academic Exchange',
     memTag: '04 - MEMBERSHIP',
     memTitle: 'Join Membership to<br/>Access Complete Clinical Resources',
-    memDesc: 'Register to download clinical application guides and peer-reviewed literature, and stay informed on product updates and member services.',
+    memDesc: 'Register to download clinical application guides and peer-reviewed literature.',
     memBtnPrimary: 'Join Membership',
     memBtnOutline: 'Member Login →',
   },
